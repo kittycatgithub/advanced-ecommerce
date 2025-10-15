@@ -7,7 +7,7 @@ import toast from "react-hot-toast"
 
 const Navbar = () => {
     const [open, setOpen] = useState(false)
-    const { navigate, user, setUser, setShowUserLogin, searchQuery, setSearchQuery, getCartCount, axios } = useAppContext()
+    const { navigate, user, setUser, dineUser, setDineUser, setShowUserLogin, searchQuery, setSearchQuery, getCartCount, axios } = useAppContext()
 
     const logout = async () => {
         try {
@@ -103,13 +103,17 @@ const Navbar = () => {
             {/* Mobile Menu */}
            {
             open && 
-           (<div className={`${open ? 'flex' : 'hidden'} absolute top-[60px] left-0 w-full bg-white shadow-md py-4 flex-col items-start gap-2 px-5 text-sm md:hidden z-40`}>
+           (<div className={`${open ? 'flex' : 'hidden'} absolute top-[60px] left-0 w-full bg-white shadow-md py-4 flex-col items-start gap-5 px-5 text-md md:hidden z-40`}>
                 <NavLink to="/" onClick={ ()=> setOpen(false) }>Home</NavLink>
                 <NavLink to="/about" onClick={ ()=> setOpen(false) }>About</NavLink>
-                <NavLink to="/menu" onClick={ ()=> setOpen(false) }>Menu</NavLink>
+                <NavLink to="/all-menu" onClick={ ()=> setOpen(false) }>Menu</NavLink>
                 {/* <NavLink to="/gallery" onClick={ ()=> setOpen(false) }>Gallery</NavLink> */}
                 <NavLink to="/contact" onClick={ ()=> setOpen(false) }>Contact</NavLink>
-                <NavLink to="/language" onClick={ ()=> setOpen(false) }>Language</NavLink>
+                {/* <NavLink to="/language" onClick={ ()=> setOpen(false) }>Language</NavLink> */}
+                <select defaultValue="en" onClick={(e)=> changeLanguage(e.target.value)} className="border-0 outline-0">
+                    <option value="en">English</option>
+                    <option value="ar">Arabic</option>
+                </select>
                 {
                     user && <NavLink to="/my-orders" onClick={ ()=> setOpen(false) }>My Orders</NavLink>
                 }

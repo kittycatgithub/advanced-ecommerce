@@ -4,15 +4,15 @@ import { motion } from "framer-motion";
 
 const Contact = () => {
   return (
-    
-    <><div className="relative w-full  h-[50vh] min-h-[50vh]">
+    <>
+    <div className="relative w-full h-[20vh] md:h-[50vh] min-h-[20vh]">
      <img src="/topImg.jpg" alt="Background Image" className="object-cover object-center w-full h-full" />
 
-  <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center px-4 text-center">
+  <div className="absolute inset-0 bg-gray-700 md:bg-black/40 flex flex-col items-center justify-center px-4 text-center">
     <motion.h1 
       initial={{ opacity: 0, y: -110 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 2 }}
       className="text-white text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
     >
       Contact Us
@@ -21,9 +21,9 @@ const Contact = () => {
   </div>
   </div>
       <div className='max-w-7xl mx-auto w-fit'>
-      <section id="contact" className="py-20 text-black">
+      <section id="contact" className="py-10 md:py-20 text-black">
   <div className="container-custom">
-    <div className="grid md:grid-cols-2 gap-12 items-center">
+    <div className="grid md:grid-cols-2 px-2 md:px-0 gap-12 items-center">
       <div>
         <h2 className="text-3xl font-bold mb-6">
           Get In <span className="text-amber-600">Touch</span>
@@ -94,7 +94,9 @@ const Contact = () => {
       </div>
 
       <div className="bg-gray-800 rounded-xl text-white">
-       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.3321775898467!2d46.64637647519992!3d24.852501977934445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2ee53309f0714b%3A0x73d5a70884187687!2sURBN%20Smoke!5e0!3m2!1sen!2sin!4v1750833857677!5m2!1sen!2sin" width="600" height="450" allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+       {/* <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.3321775898467!2d46.64637647519992!3d24.852501977934445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2ee53309f0714b%3A0x73d5a70884187687!2sURBN%20Smoke!5e0!3m2!1sen!2sin!4v1750833857677!5m2!1sen!2sin" width="345" md:width="616" height="450" md:height="450" allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe> */}
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.3321775898467!2d46.64637647519992!3d24.852501977934445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2ee53309f0714b%3A0x73d5a70884187687!2sURBN%20Smoke!5e0!3m2!1sen!2sin!4v1750833857677!5m2!1sen!2sin"
+       className='w-[345px] md:w-[616px] h-[450px]' allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
       </div>
       {/* <div className="bg-gray-800 p-8 rounded-xl text-white">
         <h3 className="text-2xl font-bold mb-6">Send Us a Message</h3>

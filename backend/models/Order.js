@@ -13,7 +13,8 @@ const orderSchema = new mongoose.Schema({
     // status: {type: String, default: 'Order Placed'},
     // deliveryStatus: {type: String, default: "Food is being prepared"},
     paymentType: {type: String, required: true},
-    isPaid: {type: Boolean, required: false},
+    paymentMethod: {type: String, required: true}, 
+    isPaid: {type: Boolean, required: false, default: false},
 }, {timestamps: true})
 
 const  Order = mongoose.models.order || mongoose.model('order', orderSchema)

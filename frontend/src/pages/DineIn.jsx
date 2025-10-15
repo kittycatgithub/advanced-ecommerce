@@ -3,8 +3,10 @@ import { useAppContext } from '../context/AppContext'
 import { menu_list } from '../assets/frontend-assets/assets'
 import ProductCardDineIn from '../components/ProductCardDineIn'
 import MobileCartBar from '../components/MobileCartBar'
+import { useLocation } from 'react-router-dom'
 
 const DineIn = () => {
+
    const {navigate, products} = useAppContext()
       let appetizers = 0
       let burger = 0
@@ -83,16 +85,15 @@ const DineIn = () => {
         </div>
     </div>
     <div className='mx-auto max-w-7xl mt-5 px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Appetizers</p>
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>
-                <div id='appetizers'> {
+        <p className='text-xl pb-5'>Appetizers</p>
+        <div id='appetizers' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 w-fit mx-auto'>
+               {
           products.map( (product, index)=> 
               product.category === "appetizers" && <ProductCardDineIn key={index} product={product}/>) }
-        </div>      
         </div>
     </div>
     <div className='mx-auto max-w-7xl px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Burger</p>
+        <p className='text-xl pb-5'>Burger</p>
         <div  id='burger' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>    
          {
         products.map( (product, index)=> 
@@ -101,7 +102,7 @@ const DineIn = () => {
         </div>
     </div>
     <div className='mx-auto max-w-7xl px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Sandwiches</p>
+        <p className='text-xl pb-5'>Sandwiches</p>
         <div  id='sandwiches' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>
        {
         products.map( (product, index)=> 
@@ -110,7 +111,7 @@ const DineIn = () => {
         </div>
     </div>
     <div className='mx-auto max-w-7xl mt-16 px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Main Course</p>
+        <p className='text-xl pb-5'>Main Course</p>
         <div  id='main-course' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>
          {
           products.map( (product, index)=> 
@@ -118,7 +119,7 @@ const DineIn = () => {
         </div>
     </div>
     <div className='mx-auto max-w-7xl mt-16 px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Salad</p>
+        <p className='text-xl pb-5'>Salad</p>
         <div id='salad-2' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>
         {
           products.map( (product, index)=> 
@@ -126,7 +127,7 @@ const DineIn = () => {
         </div>
     </div>
     <div className='mx-auto max-w-7xl mt-16 px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Kids Meal</p>
+        <p className='text-xl pb-5'>Kids Meal</p>
         <div id='kids-meal' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>
          {
           products.map( (product, index)=> 
@@ -134,7 +135,7 @@ const DineIn = () => {
         </div>
     </div>
     <div className='mx-auto max-w-7xl mt-16 px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Mocktail & Drinks</p>
+        <p className='text-xl pb-5'>Mocktail & Drinks</p>
         <div id='mocktail-and-drinks' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>
         {
           products.map( (product, index)=> 
@@ -142,7 +143,7 @@ const DineIn = () => {
         </div>
     </div>
     <div className='mx-auto max-w-7xl mt-16 px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Extras</p>
+        <p className='text-xl pb-5'>Extras</p>
         <div id='extras' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>
           {
           products.map( (product, index)=> 
@@ -150,7 +151,7 @@ const DineIn = () => {
         </div>
     </div>
     <div className='mx-auto max-w-7xl mt-16 px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Dessert</p>
+        <p className='text-xl pb-5'>Dessert</p>
         <div id='dessert' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>
         {
           products.map( (product, index)=> 
@@ -158,7 +159,7 @@ const DineIn = () => {
         </div>
     </div>
     <div className='mx-auto max-w-7xl mt-16 px-4 md:px-0 pb-10'>
-        <p className='text-xl md:text-3xl pb-5  w-fit mx-auto'>Bar BQ</p>
+        <p className='text-xl pb-5'>Bar BQ</p>
         <div id='bar-bq' className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-fit mx-auto'>
      {
           products.map( (product, index)=> 

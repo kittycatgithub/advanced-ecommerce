@@ -4,7 +4,7 @@ import { useAppContext } from "../context/AppContext";
 import toast from "react-hot-toast";
 
 const DineOrdersBar = () => {
-    const {getDineCartCount, getDineCartAmount, currency, navigate, axios, dineCart, setDineCart , user, products } = useAppContext()
+    const {getDineCartCount, getDineCartAmount, currency, navigate, axios, dineCart, setDineCart ,dineUser, products } = useAppContext()
     const [cartArray, setCartArray] = useState([])
     const getCart = (item) => {
         let tempArray = []
@@ -18,22 +18,26 @@ const DineOrdersBar = () => {
     useEffect( ()=> {
       getCart()
     }, [] )
-    console.log(user._id)
+    console.log(dineUser)
 
     const placeOrder = async () => {
       try {
           const {data} = await axios.post('/api/dineorder/cod', { 
-            userId: user._id,
+            userId: dineUser._id,
+            name: dineUser.name,
+            mobile: dineUser.mobile,
             items: cartArray.map( item => ({product: item._id, quantity: item.quantity})),
             })
           if(data.success){
             toast.success(data.message)
             setDineCart({})
-            navigate('/dine-in')
+            navigate('/dine-orders')
           } else {
               toast.error(data.message)
+              console.log(user._id,  "User ID")
           }
       } catch (error) {
+        toast.error("Login To Continue")
             console.log(error.message)
       }
     }
@@ -61,9 +65,7 @@ const DineOrdersBar = () => {
       
       <button
         className="bg-button text-white px-4 py-2 rounded font-medium active:scale-95 transition"
-        onClick={() => {placeOrder();
-          console.log("first")
-          
+        onClick={() => {placeOrder();          
         } }
       >
         Place Order

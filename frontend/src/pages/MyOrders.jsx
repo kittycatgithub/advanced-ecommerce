@@ -93,7 +93,7 @@ const MyOrders = () => {
       {
          myOrders.map( (order, index) => (
           <div key={index} className='border border-gray-300 rounded-lg mb-10 p-4 py-5 max-w-4xl'>
-            <p className='flex justify-between md:items-center text-gray-400
+            <p className='flex justify-between md:items-center text-gray-800
             md:font-medium max-md:flex-col'>
               <span>OrderId : {order._id}</span>
               <span>Payment : {order.paymentType}</span>
@@ -145,7 +145,7 @@ const MyOrders = () => {
                   <p >Quantity: {item.quantity || "1"}</p>
                   <p >Date: {new Date(order.createdAt).toLocaleDateString('en-GB')}</p>
                 </div>
-                <p className='text-black text-lg font-medium'>
+                <p className='text-black text-md font-medium'>
                     {/* Amount: {currency} {item.product.offerPrice * item.quantity} */}
                     Amount: {currency} {item.product.price * item.quantity}
                 </p>

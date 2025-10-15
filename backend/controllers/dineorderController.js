@@ -1,11 +1,13 @@
 import DineOrder from "../models/DineOrder.js";
 import Order from "../models/Order.js";
 import Product from "../models/Product.js";
+import DineUser from '../models/DineUser.js'
 
 // Place Order COD : /api/dineorder/cod
 export const placeOrderCOD = async ( req , res ) => {
     try {
-        const {userId, items } = req.body;
+        const {userId, items , name, mobile } = req.body;
+        // console.log(userId)
         if( items.length === 0 ){
             return res.json({ success: false, message: "Invalid Data"  })
         } 
@@ -16,16 +18,22 @@ export const placeOrderCOD = async ( req , res ) => {
         }, 0 )
 
         // Add Delivery Charges( SR 50 )
-        amount += Math.floor(50)
+        // amount += Math.floor(50)
 
         // Add Tax Charge(2% )
         // amount += Math.floor(amount* 0.02)
-        await DineOrder.create({
-            userId, 
-            items, 
-            amount, 
-            paymentType: "Online",
+        const existingUser = await DineUser.findById(userId)
+        if( existingUser ){
+            await DineOrder.create({
+                userId, 
+                name,
+                mobile,
+                items, 
+                amount, 
+                paymentType: "Online",
         })
+        }
+       
         // await Order.create({
         //     userId, 
         //     items, 
@@ -57,15 +65,15 @@ export const updateOrder = async ( req, res )=> {
     }
 }
 
-// Get Orders by User ID : /api/order/user
-export const getUserOrders = async (req , res ) => {
+// Get Orders by User ID : /api/dine-order/user
+export const getDineUserOrders = async (req , res ) => {
      try {
         const {userId} = req.body;
-        const orders = await Order.find({
+        const orders = await DineOrder.find({
             userId,
             // $or: [{paymentType: "COD"}, {isPaid: true}]
             $or: [{paymentType: "Online"}, {isPaid: true}]
-        }).populate("items.product address").sort({createdAt: -1})
+        }).populate("items.product").sort({createdAt: -1})
 
         return res.json({ success: true, orders , message: "Orders Fetched Successfully"})
 

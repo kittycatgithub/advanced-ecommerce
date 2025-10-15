@@ -49,24 +49,68 @@ const Cart = () => {
             if(!selectedAddress){
                return toast.error("Please Select Address")
             }
-            // Place Order
+            // Place Order with Razorpay
             if( paymentOption === "Online" ){
                 const {data} = await axios.post('/api/order/cod', {
                     userId: user._id,
                     items: cartArray.map( item => ({product: item._id, quantity: item.quantity})),
                     address: selectedAddress._id
                 })
-                 if( data.success ){
-                toast.success(data.message)
-                setCart({})
-                navigate('/my-orders')
+                if( data.success ){
+                    // window.location.replace(data.url)
+                    // console.log(data)
+                    initPay(data.order, user._id, cartArray, selectedAddress )
+                    toast.success(data.message)
                 } else {
                     toast.error(data.message)
                 }
             }
         } catch (error) {
+            console.log(error)
             toast.error(error.message)
         }
+      }
+      const initPay = (order, userId, cartArray, selectedAddress)=> {
+            const amountInPaise = order.amount * 100; // 49900
+            const options = {
+                key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+                // amount: order.amount,
+                amount: amountInPaise,
+                // currency: 'INR',
+                currency: order.currency,
+                name: "Order Payment",
+                description: "Order Payment",
+                order_id: order.id,
+                receipt: order.receipt,
+                handler: async (response)=> {
+                    // console.log(response)
+                    try {
+                    const payload = {
+                    userId,
+                    items: cartArray.map(item => ({
+                        product: item._id,
+                        quantity: item.quantity
+                    })),
+                    address: selectedAddress._id,
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature
+                };
+
+                const { data } = await axios.post('/api/order/verifyRazorpay', payload);
+                if (data.success) {
+                    setCart({})
+                    navigate('/my-orders');
+                } else {
+                    toast.error(data.message);
+                }
+            } catch (error) {
+                console.log(error);
+                toast.error(error.message);
+            }}
+            }
+            const rzp = new window.Razorpay(options)
+            rzp.open()
       }
     
       useEffect( ()=> {

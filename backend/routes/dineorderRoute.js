@@ -2,12 +2,12 @@ import express from 'express'
 import authUser from '../middlewares/authUser.js'
 // import { getAllOrders, getUserOrders, placeOrderCOD, updateOrder } from '../controllers/orderController.js'
 import authSeller from '../middlewares/authSeller.js'
-import { placeOrderCOD } from '../controllers/dineorderController.js'
+import { getDineUserOrders, placeOrderCOD } from '../controllers/dineorderController.js'
 
 const dineorderRouter = express.Router()
 
 dineorderRouter.post('/cod', placeOrderCOD)
-// dineorderRouter.get('/user', getUserOrders)
+dineorderRouter.post('/user', getDineUserOrders)
 // dineorderRouter.get('/seller', authSeller, getAllOrders)
 // dineorderRouter.put('/status', authSeller , updateOrder)
 
